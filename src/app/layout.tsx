@@ -8,6 +8,7 @@ const geistSans = Geist({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL("https://www.bitcorpinc.com"),
   title: "BitCorp, Inc. — Accelerating Your Business",
   description:
     "BitCorp is a Business Accelerator that drives revenue, enters new markets, and launches new businesses. We provide corporate development, strategic planning, and distribution expertise.",

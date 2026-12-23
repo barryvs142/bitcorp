@@ -35,12 +35,12 @@ export function About() {
           transition={{ duration: 0.6 }}
           className="text-center max-w-3xl mx-auto"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold text-[var(--color-navy)]">
+          <h2 className="text-3xl sm:text-4xl font-bold text-[var(--color-charcoal)]">
             What We Do
           </h2>
-          <p className="mt-6 text-lg text-[var(--color-slate-text)] leading-relaxed">
+          <p className="mt-6 text-lg text-[var(--color-body-text)] leading-relaxed">
             Simply put, BitCorp is a{" "}
-            <strong className="text-[var(--color-navy)]">Business Accelerator</strong>.
+            <strong className="text-[var(--color-charcoal)]">Business Accelerator</strong>.
             We look at every Bit of a client&apos;s Corp and identify where their
             sales, marketing, networking, or operating strategies are fragmented.
             From there, our team of Veteran Sales, Marketing, Networking, and
@@ -55,7 +55,7 @@ export function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6, delay: 0.1 }}
-            className="text-[var(--color-slate-text)] leading-relaxed text-center"
+            className="text-[var(--color-body-text)] leading-relaxed text-center"
           >
             We provide corporate development, strategic planning, advanced
             marketing, broad networking, and distribution expertise that results
@@ -76,13 +76,13 @@ export function About() {
               transition={{ duration: 0.6, delay: i * 0.15 }}
               className="text-center p-6 rounded-xl border border-border hover:shadow-lg transition-shadow"
             >
-              <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[var(--color-electric)]/10 mb-4">
-                <item.icon className="h-7 w-7 text-[var(--color-electric)]" />
+              <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[var(--color-gold-ink)]/10 mb-4">
+                <item.icon className="h-7 w-7 text-[var(--color-gold-ink)]" />
               </div>
-              <h3 className="text-xl font-semibold text-[var(--color-navy)]">
+              <h3 className="text-xl font-semibold text-[var(--color-charcoal)]">
                 {item.title}
               </h3>
-              <p className="mt-2 text-[var(--color-slate-text)]">
+              <p className="mt-2 text-[var(--color-body-text)]">
                 {item.description}
               </p>
             </motion.div>

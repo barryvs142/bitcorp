@@ -23,10 +23,10 @@ export function ServiceDetails() {
           transition={{ duration: 0.6 }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold text-[var(--color-navy)]">
+          <h2 className="text-3xl sm:text-4xl font-bold text-[var(--color-charcoal)]">
             Service Details
           </h2>
-          <p className="mt-4 text-lg text-[var(--color-slate-text)]">
+          <p className="mt-4 text-lg text-[var(--color-body-text)]">
             Comprehensive solutions tailored to accelerate your growth
           </p>
         </motion.div>
@@ -48,8 +48,8 @@ export function ServiceDetails() {
                 >
                   <AccordionTrigger className="text-left hover:no-underline py-5">
                     <div className="flex items-center gap-3">
-                      <Icon className="h-5 w-5 text-[var(--color-electric)] shrink-0" />
-                      <span className="text-lg font-semibold text-[var(--color-navy)]">
+                      <Icon className="h-5 w-5 text-[var(--color-gold-ink)] shrink-0" />
+                      <span className="text-lg font-semibold text-[var(--color-charcoal)]">
                         {service.title}
                       </span>
                     </div>
@@ -59,7 +59,7 @@ export function ServiceDetails() {
                       {service.items.map((item) => (
                         <li
                           key={item}
-                          className="text-[var(--color-slate-text)] relative pl-5 before:content-[''] before:absolute before:left-0 before:top-[0.6em] before:w-2 before:h-2 before:rounded-full before:bg-[var(--color-electric)]/30"
+                          className="text-[var(--color-body-text)] relative pl-5 before:content-[''] before:absolute before:left-0 before:top-[0.6em] before:w-2 before:h-2 before:rounded-full before:bg-[var(--color-gold-ink)]/30"
                         >
                           {item}
                         </li>

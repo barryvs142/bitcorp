@@ -9,19 +9,19 @@ const pillars = [
     title: "Access",
     icon: KeyRound,
     items: accessItems,
-    color: "var(--color-electric)",
+    color: "var(--color-gold-ink)",
   },
   {
     title: "Expertise",
     icon: Lightbulb,
     items: expertiseItems,
-    color: "var(--color-navy)",
+    color: "var(--color-charcoal)",
   },
   {
     title: "Execution",
     icon: Rocket,
     items: executionItems,
-    color: "var(--color-electric)",
+    color: "var(--color-gold-ink)",
   },
 ];
 
@@ -36,10 +36,10 @@ export function Services() {
           transition={{ duration: 0.6 }}
           className="text-center"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold text-[var(--color-navy)]">
+          <h2 className="text-3xl sm:text-4xl font-bold text-[var(--color-charcoal)]">
             How We Accelerate
           </h2>
-          <p className="mt-4 text-lg text-[var(--color-slate-text)] max-w-2xl mx-auto">
+          <p className="mt-4 text-lg text-[var(--color-body-text)] max-w-2xl mx-auto">
             Three pillars that drive results for every client engagement
           </p>
         </motion.div>
@@ -63,14 +63,14 @@ export function Services() {
                   style={{ color: pillar.color }}
                 />
               </div>
-              <h3 className="text-2xl font-bold text-[var(--color-navy)] mb-6">
+              <h3 className="text-2xl font-bold text-[var(--color-charcoal)] mb-6">
                 {pillar.title}
               </h3>
               <ul className="space-y-3">
                 {pillar.items.map((item) => (
                   <li key={item} className="flex items-start gap-3">
-                    <CheckCircle2 className="h-5 w-5 text-[var(--color-electric)] mt-0.5 shrink-0" />
-                    <span className="text-[var(--color-slate-text)]">{item}</span>
+                    <CheckCircle2 className="h-5 w-5 text-[var(--color-gold-ink)] mt-0.5 shrink-0" />
+                    <span className="text-[var(--color-body-text)]">{item}</span>
                   </li>
                 ))}
               </ul>

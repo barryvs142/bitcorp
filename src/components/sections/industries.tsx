@@ -21,15 +21,15 @@ export function Industries() {
           transition={{ duration: 0.6 }}
           className="text-center"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold text-[var(--color-navy)]">
+          <h2 className="text-3xl sm:text-4xl font-bold text-[var(--color-charcoal)]">
             Industry Focus
           </h2>
-          <p className="mt-4 text-lg text-[var(--color-slate-text)] max-w-2xl mx-auto">
+          <p className="mt-4 text-lg text-[var(--color-body-text)] max-w-2xl mx-auto">
             Vertical expertise and senior-level relationships across key sectors
           </p>
         </motion.div>
 
-        <div className="mt-16 grid grid-cols-2 lg:grid-cols-4 gap-6">
+        <div className="mt-16 grid grid-cols-1 min-[420px]:grid-cols-2 lg:grid-cols-4 gap-6">
           {industries.map((industry, i) => (
             <motion.div
               key={industry.name}
@@ -37,12 +37,12 @@ export function Industries() {
               whileInView={{ opacity: 1, scale: 1 }}
               viewport={{ once: true }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="group bg-white rounded-2xl p-8 text-center shadow-sm hover:shadow-lg transition-all border border-border hover:border-[var(--color-electric)]/30"
+              className="group bg-white rounded-2xl p-5 sm:p-8 text-center shadow-sm hover:shadow-lg transition-all border border-border hover:border-[var(--color-gold-ink)]/30"
             >
-              <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[var(--color-navy)] group-hover:bg-[var(--color-electric)] transition-colors mb-5">
+              <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[var(--color-charcoal)] group-hover:bg-[var(--color-gold-ink)] transition-colors mb-5">
                 <industry.icon className="h-8 w-8 text-white" />
               </div>
-              <h3 className="text-lg font-semibold text-[var(--color-navy)]">
+              <h3 className="text-lg font-semibold text-[var(--color-charcoal)]">
                 {industry.name}
               </h3>
             </motion.div>
