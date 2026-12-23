@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useCallback, useEffect, useMemo, useState } from "react";
 import { ArrowRight, ArrowUpRight, Newspaper, RefreshCw, Radio } from "lucide-react";
-import { industryTopics, companyTopics, newsSearchUrl, type NewsResponse, type NewsTopic, type NewsArticle } from "@/lib/news-config";
+import { industryTopics, companyTopics, newsSearchUrl, headlineKey, type NewsResponse, type NewsTopic, type NewsArticle } from "@/lib/news-config";
 
 const REFRESH_MS = 5 * 60 * 1000;
 
@@ -19,7 +19,7 @@ function collect(data: NewsResponse | null, topics: NewsTopic[], chosen: string)
   for (const topic of selectedTopics) {
     const articles = data?.groups.find((group) => group.id === topic.id)?.articles ?? [];
     for (const article of articles) {
-      const key = article.title.toLowerCase().normalize("NFKC").replace(/[^\p{L}\p{N}]/gu, "");
+      const key = headlineKey(article.title);
       const existing = seen.get(key);
       if (existing) {
         if (!existing.topics.includes(topic.label)) existing.topics.push(topic.label);
