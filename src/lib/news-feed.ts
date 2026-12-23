@@ -1,3 +1,4 @@
+import { franc } from "franc-min";
 import { allTopics, headlineKey, type NewsArticle, type NewsGroup, type NewsResponse, type NewsSource } from "./news-config";
 
 const MAX_FEED_BYTES = 2_000_000;
@@ -47,15 +48,19 @@ export function parseNewsFeed(xml: string, source: NewsSource): NewsArticle[] {
     if (!url) continue;
     const path = new URL(url).pathname;
     if (source.pathPrefix && !path.startsWith(source.pathPrefix)) continue;
-    if (source.englishBusinessWire) {
-      const locale = path.match(/\/news\/home\/[^/]+\/([a-z]{2})(?:[-_][a-z]{2})?(?:\/|$)/i)?.[1];
-      if (locale && locale.toLowerCase() !== "en") continue;
-    }
     let title = plain(field(body, "title"));
     const publisher = source.search ? plain(field(body, "source")) || "Google News" : source.name;
     const suffix = " - " + publisher;
     if (source.search && title.toLowerCase().endsWith(suffix.toLowerCase())) title = title.slice(0, -suffix.length);
     if (!title || (source.matchTitle && !new RegExp(source.matchTitle, "i").test(title))) continue;
+    if (source.englishOnly) {
+      const itemLanguage = plain(field(body, "language") || field(body, "dc:language")).toLowerCase();
+      const attributeLanguage = match[0].match(/^<item\b[^>]*\bxml:lang=["']([^"']+)["']/i)?.[1]?.toLowerCase();
+      if ([itemLanguage, attributeLanguage].some((language) => language && !/^en(?:g|[-_][a-z0-9-]+)?$/.test(language))) continue;
+      // Classify the actual headline (not just the RSS edition or publisher).
+      // Ambiguous or non-English classifications are intentionally omitted.
+      if (franc(title, { minLength: 8 }) !== "eng") continue;
+    }
     const rawDate = field(body, "pubDate") || field(body, "dc:date");
     const date = cleanDate(rawDate);
     if (Number.isFinite(Date.parse(plain(rawDate))) && date === null) continue;
@@ -86,7 +91,7 @@ async function getSource(source: NewsSource) {
   const response = await fetch(source.url, {
     signal: AbortSignal.timeout(7500),
     cache: "no-store",
-    headers: { Accept: "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.1", "User-Agent": "BitCorp News Watch/1.0 (+https://www.bitcorpinc.com/news)" },
+    headers: { "Accept-Language": "en-US,en;q=0.9", Accept: "application/rss+xml, application/xml, text/xml;q=0.9, */*;q=0.1", "User-Agent": "BitCorp News Watch/1.0 (+https://www.bitcorpinc.com/news)" },
   });
   if (!response.ok || !response.body) throw new Error("Feed unavailable");
   const reader = response.body.getReader();
