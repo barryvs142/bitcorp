@@ -36,7 +36,7 @@ export function Services() {
           transition={{ duration: 0.6 }}
           className="text-center"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold text-[var(--color-charcoal)]">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-[3.5rem] lg:leading-tight font-bold text-[var(--color-charcoal)]">
             How We Accelerate
           </h2>
           <p className="mt-4 text-lg text-[var(--color-body-text)] max-w-2xl mx-auto">
@@ -63,7 +63,7 @@ export function Services() {
                   style={{ color: pillar.color }}
                 />
               </div>
-              <h3 className="text-2xl font-bold text-[var(--color-charcoal)] mb-6">
+              <h3 className="text-2xl lg:text-3xl lg:leading-tight font-bold text-[var(--color-charcoal)] mb-6">
                 {pillar.title}
               </h3>
               <ul className="space-y-3">

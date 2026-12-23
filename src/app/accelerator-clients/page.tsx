@@ -65,7 +65,7 @@ export default function AcceleratorClientsPage() {
               <span aria-hidden="true" className="text-[var(--color-gold)]">/</span>
               <span aria-current="page" className="text-[var(--color-gold-light)]">Accelerator Clients</span>
             </nav>
-            <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight">
+            <h1 className="text-4xl sm:text-5xl lg:text-[4rem] xl:text-7xl lg:leading-tight font-bold tracking-tight">
               Accelerator <span className="text-[var(--color-gold-light)]">Clients</span>
             </h1>
             <p className="mt-5 max-w-2xl text-lg sm:text-xl text-stone-300 leading-relaxed">
@@ -91,7 +91,7 @@ export default function AcceleratorClientsPage() {
                   </div>
                   <div className="flex flex-1 flex-col p-6 sm:p-8">
                     <p className="text-sm font-semibold text-[var(--color-gold-ink)] mb-2">{client.category}</p>
-                    <h2 className="text-2xl font-bold tracking-tight text-[var(--color-charcoal)]">{client.name}</h2>
+                    <h2 className="text-2xl lg:text-[1.75rem] xl:text-3xl lg:leading-tight font-bold tracking-tight text-[var(--color-charcoal)]">{client.name}</h2>
                     <p className="mt-3 text-[var(--color-body-text)] leading-relaxed">{client.description}</p>
                     <p className="mt-5 text-sm font-medium text-[var(--color-charcoal)]">{client.details}</p>
                     <div className="mt-auto pt-7">
@@ -106,7 +106,7 @@ export default function AcceleratorClientsPage() {
 
             <div className="mt-12 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-6 rounded-2xl border border-[var(--color-gold)]/30 bg-white p-6 sm:p-8">
               <div>
-                <h2 className="text-2xl font-bold text-[var(--color-charcoal)]">Interested in one of our clients&apos; solutions?</h2>
+                <h2 className="text-2xl lg:text-[1.75rem] xl:text-3xl lg:leading-tight font-bold text-[var(--color-charcoal)]">Interested in one of our clients&apos; solutions?</h2>
                 <p className="mt-2 text-[var(--color-body-text)]">Connect with BitCorp to discuss opportunities and learn how we can help.</p>
               </div>
               <Button asChild size="lg" className="w-full sm:w-auto bg-[var(--color-gold)] hover:bg-[var(--color-gold-light)] text-[var(--color-charcoal)] font-semibold px-6 py-6">

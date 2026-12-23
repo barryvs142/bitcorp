@@ -20,7 +20,7 @@ export default function NewsPage() {
             <nav aria-label="Breadcrumb" className="flex items-center gap-2 text-sm text-stone-300 mb-5">
               <Link href="/" className="hover:text-[var(--color-gold-light)]">Home</Link><span aria-hidden="true">/</span><span aria-current="page" className="text-[var(--color-gold-light)]">News &amp; Insights</span>
             </nav>
-            <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">News &amp; <span className="text-[var(--color-gold-light)]">Insights</span></h1>
+            <h1 className="text-4xl sm:text-5xl lg:text-[4rem] xl:text-7xl lg:leading-tight font-bold tracking-tight">News &amp; <span className="text-[var(--color-gold-light)]">Insights</span></h1>
             <p className="text-stone-300 text-lg mt-4 max-w-2xl">Market developments and company coverage, in one place.</p>
           </div>
         </section>

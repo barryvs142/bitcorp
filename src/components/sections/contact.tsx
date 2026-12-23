@@ -11,7 +11,7 @@ export function Contact({ initialTopic = "General business inquiry" }: { initial
     <section aria-label="Contact form and office information" className="bg-[var(--color-surface)] py-12 sm:py-16">
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] gap-8 lg:gap-12 items-start">
         <div className="bg-white border border-border rounded-2xl p-6 sm:p-9 shadow-sm">
-          <h2 className="text-2xl font-bold text-[var(--color-charcoal)] mb-2">Send us a message</h2>
+          <h2 className="text-2xl lg:text-3xl xl:text-4xl lg:leading-tight font-bold text-[var(--color-charcoal)] mb-2">Send us a message</h2>
           <p className="mb-7 text-[var(--color-body-text)]">Tell us about your business and how we can help.</p>
           <form action="https://formsubmit.co/Barryvs@bitcorpinc.com" method="POST" className="space-y-5">
             <input type="hidden" name="_subject" value="New BitCorp website inquiry" />
@@ -68,22 +68,22 @@ export function Contact({ initialTopic = "General business inquiry" }: { initial
           </form>
         </div>
         <aside className="rounded-2xl border border-border p-6 sm:p-8 bg-white">
-          <h2 className="text-xl font-bold text-[var(--color-charcoal)] mb-7">Get in touch</h2>
+          <h2 className="text-xl lg:text-3xl lg:leading-tight font-bold text-[var(--color-charcoal)] mb-7">Get in touch</h2>
           <div className="space-y-7">
             <div className="flex items-start gap-4">
               <div className="size-11 rounded-lg bg-[var(--color-gold-ink)]/10 flex items-center justify-center shrink-0"><Mail className="size-5 text-[var(--color-gold-ink)]" aria-hidden="true" /></div>
               <div className="min-w-0">
-                <h3 className="font-semibold text-[var(--color-charcoal)]">Email</h3>
+                <h3 className="lg:text-lg font-semibold text-[var(--color-charcoal)]">Email</h3>
                 <a className="text-[var(--color-gold-ink)] break-words hover:underline" href="mailto:Barryvs@bitcorpinc.com">Barryvs@bitcorpinc.com</a>
               </div>
             </div>
             <div className="flex items-start gap-4">
               <div className="size-11 rounded-lg bg-[var(--color-gold-ink)]/10 flex items-center justify-center shrink-0"><Phone className="size-5 text-[var(--color-gold-ink)]" aria-hidden="true" /></div>
-              <div><h3 className="font-semibold text-[var(--color-charcoal)]">Phone</h3><a href="tel:7179255611" className="text-[var(--color-body-text)] hover:text-[var(--color-gold-ink)]">717-925-5611</a></div>
+              <div><h3 className="lg:text-lg font-semibold text-[var(--color-charcoal)]">Phone</h3><a href="tel:7179255611" className="text-[var(--color-body-text)] hover:text-[var(--color-gold-ink)]">717-925-5611</a></div>
             </div>
             <div className="flex items-start gap-4">
               <div className="size-11 rounded-lg bg-[var(--color-gold-ink)]/10 flex items-center justify-center shrink-0"><MapPin className="size-5 text-[var(--color-gold-ink)]" aria-hidden="true" /></div>
-              <div><h3 className="font-semibold text-[var(--color-charcoal)]">Office</h3><address className="not-italic text-[var(--color-body-text)]">6 S. Broad Street<br />Lititz, PA 17543</address></div>
+              <div><h3 className="lg:text-lg font-semibold text-[var(--color-charcoal)]">Office</h3><address className="not-italic text-[var(--color-body-text)]">6 S. Broad Street<br />Lititz, PA 17543</address></div>
             </div>
           </div>
         </aside>
