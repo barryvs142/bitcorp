@@ -127,6 +127,7 @@ export const navLinks = [
   { label: "Services", href: "/#services" },
   { label: "Industries", href: "/#industries" },
   { label: "Accelerator Clients", href: "/accelerator-clients" },
+  { label: "News", href: "/news" },
   { label: "Coverage", href: "/#coverage" },
   { label: "Team", href: "/#team" },
   { label: "Contact", href: "/contact" },
