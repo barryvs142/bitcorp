@@ -1,4 +1,4 @@
-import { allTopics, type NewsArticle, type NewsGroup, type NewsResponse, type NewsSource } from "./news-config";
+import { allTopics, headlineKey, type NewsArticle, type NewsGroup, type NewsResponse, type NewsSource } from "./news-config";
 
 const MAX_FEED_BYTES = 2_000_000;
 const MAX_RESULTS = 16;
@@ -31,7 +31,7 @@ function validLink(raw: string, base: string) {
 
 function cleanDate(raw: string): string | null {
   const timestamp = Date.parse(plain(raw));
-  return Number.isFinite(timestamp) && timestamp < Date.now() + 86_400_000 ? new Date(timestamp).toISOString() : null;
+  return Number.isFinite(timestamp) && timestamp <= Date.now() + 5 * 60_000 ? new Date(timestamp).toISOString() : null;
 }
 
 // Parse only the public RSS headline items; no descriptions, images, article
@@ -45,19 +45,28 @@ export function parseNewsFeed(xml: string, source: NewsSource): NewsArticle[] {
     if (!rawLink) continue;
     const url = validLink(rawLink, source.url);
     if (!url) continue;
+    const path = new URL(url).pathname;
+    if (source.pathPrefix && !path.startsWith(source.pathPrefix)) continue;
+    if (source.englishBusinessWire) {
+      const locale = path.match(/\/news\/home\/[^/]+\/([a-z]{2})(?:[-_][a-z]{2})?(?:\/|$)/i)?.[1];
+      if (locale && locale.toLowerCase() !== "en") continue;
+    }
     let title = plain(field(body, "title"));
     const publisher = source.search ? plain(field(body, "source")) || "Google News" : source.name;
     const suffix = " - " + publisher;
     if (source.search && title.toLowerCase().endsWith(suffix.toLowerCase())) title = title.slice(0, -suffix.length);
-    if (!title) continue;
-    articles.push({ title: title.slice(0, 400), url, publisher: publisher.slice(0, 100), publishedAt: cleanDate(field(body, "pubDate") || field(body, "dc:date")) });
+    if (!title || (source.matchTitle && !new RegExp(source.matchTitle, "i").test(title))) continue;
+    const rawDate = field(body, "pubDate") || field(body, "dc:date");
+    const date = cleanDate(rawDate);
+    if (Number.isFinite(Date.parse(plain(rawDate))) && date === null) continue;
+    articles.push({ title: title.slice(0, 400), url, publisher: publisher.slice(0, 100), publishedAt: date });
     if (articles.length >= 100) break;
   }
   return articles;
 }
 
 export function articleKey(article: NewsArticle) {
-  return article.title.toLowerCase().normalize("NFKC").replace(/[^\p{L}\p{N}]/gu, "");
+  return headlineKey(article.title);
 }
 
 export function mergeArticles(articles: NewsArticle[], limit = MAX_RESULTS) {
