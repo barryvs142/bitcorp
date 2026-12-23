@@ -7,10 +7,10 @@ import { ArrowDown } from "lucide-react";
 
 export function Hero() {
   return (
-    <section className="relative min-h-screen flex items-center justify-center overflow-hidden bg-[var(--color-charcoal)]">
+    <section className="relative min-h-[calc(100svh-13rem)] lg:min-h-[calc(100svh-11.5rem)] flex items-center justify-center overflow-hidden bg-[var(--color-charcoal)]">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(201,154,70,0.20),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(154,112,45,0.12),transparent_55%)]" />
 
-      <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center pt-28 pb-12 lg:pb-16">
+      <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center py-12 lg:py-16">
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
