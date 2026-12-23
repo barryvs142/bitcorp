@@ -3,6 +3,7 @@ import { ArrowRight } from "lucide-react";
 import { Navbar } from "@/components/sections/navbar";
 import { Hero } from "@/components/sections/hero";
 import { MarketTicker } from "@/components/sections/market-ticker";
+import { NewsWatch } from "@/components/sections/news-watch";
 import { About } from "@/components/sections/about";
 import { Services } from "@/components/sections/services";
 import { ServiceDetails } from "@/components/sections/service-details";
@@ -25,6 +26,7 @@ export default function Home() {
             <ArrowRight className="size-6 shrink-0 text-[var(--color-gold-ink)]" aria-hidden="true" />
           </Link>
         </section>
+        <NewsWatch compact />
         <About />
         <Services />
         <ServiceDetails />
