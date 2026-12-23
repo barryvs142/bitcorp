@@ -1,4 +1,4 @@
-export type NewsSource = { name: string; url: string; search?: boolean; matchTitle?: string; pathPrefix?: string; englishBusinessWire?: boolean };
+export type NewsSource = { name: string; url: string; search?: boolean; matchTitle?: string; pathPrefix?: string; englishOnly?: boolean };
 export type NewsTopic = {
   id: string;
   label: string;
@@ -16,7 +16,7 @@ export function newsSearchUrl(query: string, rss = false) {
 const search = (query: string, matchTitle?: string): NewsSource => ({ name: "Google News", url: newsSearchUrl(query, true), search: true, matchTitle });
 
 function topic(id: string, label: string, query: string, sources: NewsSource[] = [], official?: NewsTopic["official"], matchTitle?: string): NewsTopic {
-  return { id, label, query, sources: [search(query, matchTitle), ...sources], official };
+  return { id, label, query, sources: [search(query, matchTitle), ...sources].map((source) => id === "medtech" ? { ...source, englishOnly: true } : source), official };
 }
 
 export const industryTopics = [
@@ -25,7 +25,7 @@ export const industryTopics = [
   ]),
   topic("medtech", "MedTech", '(medtech OR "medical technology" OR "medical devices" OR "digital health") when:14d', [
     { name: "MedTech Intelligence", url: "https://medtechintelligence.com/feed/" },
-    { name: "Business Wire · Medical Devices", url: "https://feed.businesswire.com/rss/home/?rss=G1QFDERJXkJeGFNWXQ==", englishBusinessWire: true },
+    { name: "MedTech Dive", url: "https://www.medtechdive.com/feeds/news/" },
   ]),
   topic("ict", "Info & Comms Tech", '("information technology" OR telecommunications OR broadband OR "wireless networks" OR "network infrastructure" OR "cloud computing") when:14d', [
     { name: "Light Reading", url: "https://www.lightreading.com/rss.xml" },

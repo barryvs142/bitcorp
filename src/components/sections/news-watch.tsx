@@ -104,7 +104,7 @@ export function NewsWatch({ compact = false }: { compact?: boolean }) {
   const refresh = useCallback(async (signal?: AbortSignal) => {
     setLoading(true);
     try {
-      const res = await fetch("/api/news", { signal });
+      const res = await fetch("/api/news?v=2", { signal });
       if (!res.ok) throw new Error("News request failed");
       const response = await res.json() as NewsResponse;
       if (!response.groups || !response.checkedAt) throw new Error("Invalid news response");
