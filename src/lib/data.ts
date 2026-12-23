@@ -129,5 +129,5 @@ export const navLinks = [
   { label: "Accelerator Clients", href: "/accelerator-clients" },
   { label: "Coverage", href: "/#coverage" },
   { label: "Team", href: "/#team" },
-  { label: "Contact", href: "/#contact" },
+  { label: "Contact", href: "/contact" },
 ];

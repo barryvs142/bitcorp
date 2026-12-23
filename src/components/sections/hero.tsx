@@ -54,7 +54,7 @@ export function Hero() {
             size="lg"
             className="bg-[var(--color-gold)] hover:bg-[var(--color-gold-light)] text-[var(--color-charcoal)] font-semibold text-lg px-8 py-6"
           >
-            <a href="#contact">Get Started</a>
+            <a href="/contact">Get Started</a>
           </Button>
           <Button
             asChild

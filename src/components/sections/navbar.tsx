@@ -32,7 +32,7 @@ export function Navbar() {
               </Link>
             ))}
             <Button asChild className="ml-3 bg-[var(--color-gold)] hover:bg-[var(--color-gold-light)] text-[var(--color-charcoal)] font-semibold">
-              <Link href="/#contact">Contact Us</Link>
+              <Link href="/contact">Contact Us</Link>
             </Button>
           </div>
 
@@ -63,7 +63,7 @@ export function Navbar() {
               </Link>
             ))}
             <Button asChild className="w-full mt-2 bg-[var(--color-gold)] hover:bg-[var(--color-gold-light)] text-[var(--color-charcoal)] font-semibold">
-              <Link href="/#contact" onClick={() => setMobileOpen(false)}>Contact Us</Link>
+              <Link href="/contact" onClick={() => setMobileOpen(false)}>Contact Us</Link>
             </Button>
           </div>
         </div>

@@ -1,3 +1,5 @@
+import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { Navbar } from "@/components/sections/navbar";
 import { Hero } from "@/components/sections/hero";
 import { About } from "@/components/sections/about";
@@ -15,6 +17,12 @@ export default function Home() {
       <Navbar />
       <main>
         <Hero />
+        <section aria-label="Discuss business growth" className="bg-[var(--color-surface)] border-y border-border px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
+          <Link href="/contact?topic=acceleration" className="mx-auto max-w-7xl flex items-center justify-between gap-4 px-6 sm:px-8 py-6 rounded-xl bg-white border border-[var(--color-gold)]/35 shadow-sm hover:border-[var(--color-gold)] hover:shadow-md transition-all text-[var(--color-charcoal)] hover:text-[var(--color-gold-ink)]">
+            <span className="text-lg sm:text-xl font-semibold">Do you want to discuss how BitCorp can Accelerate your company’s growth?</span>
+            <ArrowRight className="size-6 shrink-0 text-[var(--color-gold-ink)]" aria-hidden="true" />
+          </Link>
+        </section>
         <About />
         <Services />
         <ServiceDetails />

@@ -1,184 +1,92 @@
-"use client";
-
-import { useState } from "react";
-import { motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Phone, MapPin, Send, CheckCircle2 } from "lucide-react";
+import { Phone, MapPin, Mail, Send } from "lucide-react";
 
-export function Contact() {
-  const [submitted, setSubmitted] = useState(false);
+const labelClass = "block mb-2 text-sm font-semibold text-[var(--color-charcoal)]";
+const fieldClass = "bg-white h-11 w-full";
 
-  function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
-    e.preventDefault();
-    setSubmitted(true);
-  }
-
+export function Contact({ initialTopic = "General business inquiry" }: { initialTopic?: string }) {
   return (
-    <section id="contact" className="py-24 bg-[var(--color-surface)]">
-      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center"
-        >
-          <h2 className="text-3xl sm:text-4xl font-bold text-[var(--color-charcoal)]">
-            Contact Us
-          </h2>
-          <p className="mt-4 text-lg text-[var(--color-body-text)]">
-            Ready to accelerate your business? Let&apos;s talk.
-          </p>
-        </motion.div>
-
-        <div className="mt-16 grid grid-cols-1 lg:grid-cols-2 gap-12">
-          <motion.div
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-          >
-            {submitted ? (
-              <div className="flex flex-col items-center justify-center h-full text-center p-8">
-                <CheckCircle2 className="h-16 w-16 text-green-500 mb-4" />
-                <h3 className="text-2xl font-bold text-[var(--color-charcoal)]">
-                  Message Sent!
-                </h3>
-                <p className="mt-2 text-[var(--color-body-text)]">
-                  We&apos;ll get back to you as soon as possible.
-                </p>
+    <section aria-label="Contact form and office information" className="bg-[var(--color-surface)] py-12 sm:py-16">
+      <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 grid grid-cols-1 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] gap-8 lg:gap-12 items-start">
+        <div className="bg-white border border-border rounded-2xl p-6 sm:p-9 shadow-sm">
+          <h2 className="text-2xl font-bold text-[var(--color-charcoal)] mb-2">Send us a message</h2>
+          <p className="mb-7 text-[var(--color-body-text)]">Tell us about your business and how we can help.</p>
+          <form action="https://formsubmit.co/Barryvs@bitcorpinc.com" method="POST" className="space-y-5">
+            <input type="hidden" name="_subject" value="New BitCorp website inquiry" />
+            <input type="hidden" name="_template" value="table" />
+            <input type="hidden" name="_url" value="https://www.bitcorpinc.com/contact" />
+            <input type="hidden" name="_next" value="https://www.bitcorpinc.com/contact/thank-you" />
+            <div hidden aria-hidden="true">
+              <label htmlFor="contact-honey">Leave this blank</label>
+              <input id="contact-honey" type="text" name="_honey" tabIndex={-1} autoComplete="off" />
+            </div>
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+              <div>
+                <label htmlFor="contact-name" className={labelClass}>Full name <span aria-hidden="true">*</span></label>
+                <Input id="contact-name" name="name" required maxLength={120} autoComplete="name" placeholder="Your name" className={fieldClass} />
               </div>
-            ) : (
-              <form onSubmit={handleSubmit} className="space-y-6">
-                <div>
-                  <label
-                    htmlFor="name"
-                    className="block text-sm font-medium text-[var(--color-charcoal)] mb-2"
-                  >
-                    Name
-                  </label>
-                  <Input
-                    id="name"
-                    name="name"
-                    required
-                    placeholder="Your name"
-                    className="bg-white"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="email"
-                    className="block text-sm font-medium text-[var(--color-charcoal)] mb-2"
-                  >
-                    Email
-                  </label>
-                  <Input
-                    id="email"
-                    name="email"
-                    type="email"
-                    required
-                    placeholder="you@company.com"
-                    className="bg-white"
-                  />
-                </div>
-                <div>
-                  <label
-                    htmlFor="message"
-                    className="block text-sm font-medium text-[var(--color-charcoal)] mb-2"
-                  >
-                    Message
-                  </label>
-                  <Textarea
-                    id="message"
-                    name="message"
-                    required
-                    rows={5}
-                    placeholder="How can BitCorp help accelerate your business?"
-                    className="bg-white resize-none"
-                  />
-                </div>
-                <Button
-                  type="submit"
-                  size="lg"
-                  className="w-full bg-[var(--color-gold)] hover:bg-[var(--color-gold-light)] text-[var(--color-charcoal)] font-semibold"
-                >
-                  <Send className="h-4 w-4 mr-2" />
-                  Send Message
-                </Button>
-              </form>
-            )}
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-            className="space-y-8"
-          >
+              <div>
+                <label htmlFor="contact-company" className={labelClass}>Company</label>
+                <Input id="contact-company" name="company" maxLength={160} autoComplete="organization" placeholder="Company name" className={fieldClass} />
+              </div>
+              <div>
+                <label htmlFor="contact-email" className={labelClass}>Email address <span aria-hidden="true">*</span></label>
+                <Input id="contact-email" name="email" type="email" required maxLength={254} autoComplete="email" placeholder="you@company.com" className={fieldClass} />
+              </div>
+              <div>
+                <label htmlFor="contact-phone" className={labelClass}>Phone number</label>
+                <Input id="contact-phone" name="phone" type="tel" maxLength={40} autoComplete="tel" placeholder="Your phone number" className={fieldClass} />
+              </div>
+            </div>
             <div>
-              <h3 className="text-xl font-bold text-[var(--color-charcoal)] mb-6">
-                Get in Touch
-              </h3>
-              <div className="space-y-4">
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-[var(--color-gold-ink)]/10 flex items-center justify-center shrink-0">
-                    <MapPin className="h-5 w-5 text-[var(--color-gold-ink)]" />
-                  </div>
-                  <div>
-                    <p className="font-medium text-[var(--color-charcoal)]">Office</p>
-                    <p className="text-[var(--color-body-text)]">
-                      6 S. Broad Street
-                      <br />
-                      Lititz, PA 17543
-                    </p>
-                  </div>
-                </div>
-
-                <div className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-lg bg-[var(--color-gold-ink)]/10 flex items-center justify-center shrink-0">
-                    <Phone className="h-5 w-5 text-[var(--color-gold-ink)]" />
-                  </div>
-                  <div>
-                    <p className="font-medium text-[var(--color-charcoal)]">Phone</p>
-                    <a
-                      href="tel:717-925-5611"
-                      className="text-[var(--color-body-text)] hover:text-[var(--color-gold-ink)] transition-colors"
-                    >
-                      717-925-5611
-                    </a>
-                  </div>
-                </div>
+              <label htmlFor="contact-topic" className={labelClass}>I&apos;m interested in</label>
+              <select id="contact-topic" name="inquiry_topic" defaultValue={initialTopic} className="w-full h-11 rounded-md border border-input bg-white px-3 text-sm text-[var(--color-charcoal)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring/50">
+                <option>General business inquiry</option>
+                <option>Business acceleration services</option>
+                <option>PointsKash</option>
+                <option>Champion Health</option>
+                <option>SignaConnect</option>
+                <option>Strategic partnership</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div>
+              <label htmlFor="contact-message" className={labelClass}>Message <span aria-hidden="true">*</span></label>
+              <Textarea id="contact-message" name="message" required minLength={3} maxLength={4000} rows={6} placeholder="How can BitCorp help accelerate your business?" className="bg-white min-h-36 resize-y" />
+            </div>
+            <p className="text-xs leading-relaxed text-[var(--color-body-text)]">
+              * Required fields. Form submissions are processed by{" "}
+              <a href="https://formsubmit.co/privacy.pdf" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 hover:text-[var(--color-gold-ink)]">FormSubmit</a>{" "}
+              to deliver your inquiry to BitCorp. Please do not include confidential or sensitive information.
+            </p>
+            <Button type="submit" size="lg" className="w-full sm:w-auto bg-[var(--color-gold)] hover:bg-[var(--color-gold-light)] text-[var(--color-charcoal)] font-semibold py-6 px-7">
+              <Send className="size-4" aria-hidden="true" />
+              Send Message
+            </Button>
+          </form>
+        </div>
+        <aside className="rounded-2xl border border-border p-6 sm:p-8 bg-white">
+          <h2 className="text-xl font-bold text-[var(--color-charcoal)] mb-7">Get in touch</h2>
+          <div className="space-y-7">
+            <div className="flex items-start gap-4">
+              <div className="size-11 rounded-lg bg-[var(--color-gold-ink)]/10 flex items-center justify-center shrink-0"><Mail className="size-5 text-[var(--color-gold-ink)]" aria-hidden="true" /></div>
+              <div className="min-w-0">
+                <h3 className="font-semibold text-[var(--color-charcoal)]">Email</h3>
+                <a className="text-[var(--color-gold-ink)] break-words hover:underline" href="mailto:Barryvs@bitcorpinc.com">Barryvs@bitcorpinc.com</a>
               </div>
             </div>
-
-            <div className="bg-white rounded-2xl p-6 border border-border">
-              <h4 className="font-semibold text-[var(--color-charcoal)] mb-3">
-                Why BitCorp?
-              </h4>
-              <ul className="space-y-2 text-sm text-[var(--color-body-text)]">
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-[var(--color-gold-ink)] mt-0.5 shrink-0" />
-                  Result-driven compensation — we perform before we get paid
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-[var(--color-gold-ink)] mt-0.5 shrink-0" />
-                  Senior-level relationships with top-tier decision-makers
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-[var(--color-gold-ink)] mt-0.5 shrink-0" />
-                  National and international coverage across 6+ territories
-                </li>
-                <li className="flex items-start gap-2">
-                  <CheckCircle2 className="h-4 w-4 text-[var(--color-gold-ink)] mt-0.5 shrink-0" />
-                  Deep vertical expertise in Media, FinTech, Retail, and Telecom
-                </li>
-              </ul>
+            <div className="flex items-start gap-4">
+              <div className="size-11 rounded-lg bg-[var(--color-gold-ink)]/10 flex items-center justify-center shrink-0"><Phone className="size-5 text-[var(--color-gold-ink)]" aria-hidden="true" /></div>
+              <div><h3 className="font-semibold text-[var(--color-charcoal)]">Phone</h3><a href="tel:7179255611" className="text-[var(--color-body-text)] hover:text-[var(--color-gold-ink)]">717-925-5611</a></div>
             </div>
-          </motion.div>
-        </div>
+            <div className="flex items-start gap-4">
+              <div className="size-11 rounded-lg bg-[var(--color-gold-ink)]/10 flex items-center justify-center shrink-0"><MapPin className="size-5 text-[var(--color-gold-ink)]" aria-hidden="true" /></div>
+              <div><h3 className="font-semibold text-[var(--color-charcoal)]">Office</h3><address className="not-italic text-[var(--color-body-text)]">6 S. Broad Street<br />Lititz, PA 17543</address></div>
+            </div>
+          </div>
+        </aside>
       </div>
     </section>
   );
