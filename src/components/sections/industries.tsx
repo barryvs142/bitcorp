@@ -21,7 +21,7 @@ export function Industries() {
           transition={{ duration: 0.6 }}
           className="text-center"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold text-[var(--color-charcoal)]">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-[3.5rem] lg:leading-tight font-bold text-[var(--color-charcoal)]">
             Industry Focus
           </h2>
           <p className="mt-4 text-lg text-[var(--color-body-text)] max-w-2xl mx-auto">
@@ -42,7 +42,7 @@ export function Industries() {
               <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-[var(--color-charcoal)] group-hover:bg-[var(--color-gold-ink)] transition-colors mb-5">
                 <industry.icon className="h-8 w-8 text-white" />
               </div>
-              <h3 className="text-lg font-semibold text-[var(--color-charcoal)]">
+              <h3 className="text-lg lg:text-xl xl:text-2xl lg:leading-tight font-semibold text-[var(--color-charcoal)]">
                 {industry.name}
               </h3>
             </motion.div>

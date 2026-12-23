@@ -16,7 +16,7 @@ export function Team() {
           transition={{ duration: 0.6 }}
           className="text-center"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold text-[var(--color-charcoal)]">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-[3.5rem] lg:leading-tight font-bold text-[var(--color-charcoal)]">
             Meet the BitCorp Team
           </h2>
           <p className="mt-4 text-lg text-[var(--color-body-text)] max-w-2xl mx-auto">
@@ -44,7 +44,7 @@ export function Team() {
                   sizes="128px"
                 />
               </div>
-              <h3 className="text-lg font-bold text-[var(--color-charcoal)]">
+              <h3 className="text-lg lg:text-2xl lg:leading-tight font-bold text-[var(--color-charcoal)]">
                 {member.name}
               </h3>
               <p className="text-sm font-medium text-[var(--color-gold-ink)] mt-1">
@@ -74,7 +74,7 @@ export function Team() {
           transition={{ duration: 0.6 }}
           className="mt-16 text-center"
         >
-          <h3 className="text-xl font-semibold text-[var(--color-charcoal)] mb-8">
+          <h3 className="text-xl lg:text-3xl lg:leading-tight font-semibold text-[var(--color-charcoal)] mb-8">
             Our Partners
           </h3>
           <div className="flex justify-center">

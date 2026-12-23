@@ -35,7 +35,7 @@ export function About() {
           transition={{ duration: 0.6 }}
           className="text-center max-w-3xl mx-auto"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold text-[var(--color-charcoal)]">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-[3.5rem] lg:leading-tight font-bold text-[var(--color-charcoal)]">
             What We Do
           </h2>
           <p className="mt-6 text-lg text-[var(--color-body-text)] leading-relaxed">
@@ -79,7 +79,7 @@ export function About() {
               <div className="inline-flex items-center justify-center w-14 h-14 rounded-full bg-[var(--color-gold-ink)]/10 mb-4">
                 <item.icon className="h-7 w-7 text-[var(--color-gold-ink)]" />
               </div>
-              <h3 className="text-xl font-semibold text-[var(--color-charcoal)]">
+              <h3 className="text-xl lg:text-2xl xl:text-[1.75rem] lg:leading-tight font-semibold text-[var(--color-charcoal)]">
                 {item.title}
               </h3>
               <p className="mt-2 text-[var(--color-body-text)]">

@@ -10,7 +10,7 @@ export function Hero() {
     <section className="relative min-h-[calc(100svh-13rem)] lg:min-h-[calc(100svh-11.5rem)] flex items-center justify-center overflow-hidden bg-[var(--color-charcoal)]">
       <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top_right,rgba(201,154,70,0.20),transparent_55%),radial-gradient(ellipse_at_bottom_left,rgba(154,112,45,0.12),transparent_55%)]" />
 
-      <div className="relative z-10 mx-auto max-w-4xl px-4 sm:px-6 lg:px-8 text-center py-12 lg:py-16">
+      <div className="relative z-10 mx-auto max-w-4xl lg:max-w-6xl px-4 sm:px-6 lg:px-8 text-center py-12 lg:py-16">
         <motion.div
           initial={{ opacity: 0, scale: 0.8 }}
           animate={{ opacity: 1, scale: 1 }}
@@ -25,7 +25,7 @@ export function Hero() {
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.8, delay: 0.2 }}
         >
-          <h1 className="text-4xl sm:text-5xl lg:text-7xl font-bold text-white tracking-tight">
+          <h1 className="text-4xl sm:text-5xl lg:text-[5.25rem] xl:text-[5.75rem] lg:leading-[1.06] font-bold text-white tracking-tight">
             Accelerating{" "}
             <span className="text-[var(--color-gold-light)]">YOUR</span>{" "}
             Business

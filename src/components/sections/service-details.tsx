@@ -23,7 +23,7 @@ export function ServiceDetails() {
           transition={{ duration: 0.6 }}
           className="text-center mb-12"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold text-[var(--color-charcoal)]">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-[3.5rem] lg:leading-tight font-bold text-[var(--color-charcoal)]">
             Service Details
           </h2>
           <p className="mt-4 text-lg text-[var(--color-body-text)]">
@@ -49,7 +49,7 @@ export function ServiceDetails() {
                   <AccordionTrigger className="text-left hover:no-underline py-5">
                     <div className="flex items-center gap-3">
                       <Icon className="h-5 w-5 text-[var(--color-gold-ink)] shrink-0" />
-                      <span className="text-lg font-semibold text-[var(--color-charcoal)]">
+                      <span className="text-lg lg:text-2xl lg:leading-tight font-semibold text-[var(--color-charcoal)]">
                         {service.title}
                       </span>
                     </div>

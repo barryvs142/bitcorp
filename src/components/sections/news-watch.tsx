@@ -52,7 +52,7 @@ function NewsPanel({ title, description, topics, data, loading, compact, company
       <div className="p-5 sm:p-6 border-b border-border">
         <div className="flex items-center gap-2 text-[var(--color-gold-ink)]">
           {company ? <Radio className="size-5" aria-hidden="true" /> : <Newspaper className="size-5" aria-hidden="true" />}
-          <h3 className="text-xl font-bold text-[var(--color-charcoal)]">{title}</h3>
+          <h3 className="text-xl lg:text-2xl xl:text-[1.75rem] lg:leading-tight font-bold text-[var(--color-charcoal)]">{title}</h3>
         </div>
         <p className="mt-2 text-sm text-[var(--color-body-text)] leading-relaxed lg:min-h-10">{description}</p>
         <div role="group" aria-label={company ? "Filter company news" : "Filter industry news"} className="flex flex-wrap gap-1.5 mt-5">
@@ -131,7 +131,7 @@ export function NewsWatch({ compact = false }: { compact?: boolean }) {
         <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-5 mb-8">
           <div>
             <p className="font-semibold tracking-wide uppercase text-xs text-[var(--color-gold-ink)] mb-2">Market intelligence</p>
-            <h2 id="news-heading" className="text-3xl sm:text-4xl font-bold tracking-tight text-[var(--color-charcoal)]">{compact ? "News & insights" : "Latest headlines"}</h2>
+            <h2 id="news-heading" className="text-3xl sm:text-4xl lg:text-5xl xl:text-[3.5rem] lg:leading-tight font-bold tracking-tight text-[var(--color-charcoal)]">{compact ? "News & insights" : "Latest headlines"}</h2>
             <p className="mt-3 max-w-xl text-[var(--color-body-text)] leading-relaxed">Follow the latest technology headlines and coverage of BitCorp and our accelerator clients.</p>
           </div>
           <div className="flex items-center gap-3 flex-wrap sm:justify-end">

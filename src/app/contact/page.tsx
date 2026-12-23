@@ -32,7 +32,7 @@ export default async function ContactPage({ searchParams }: { searchParams: Prom
               <span aria-hidden="true" className="text-[var(--color-gold)]">/</span>
               <span aria-current="page" className="text-[var(--color-gold-light)]">Contact Us</span>
             </nav>
-            <h1 className="text-4xl sm:text-5xl font-bold tracking-tight">Contact <span className="text-[var(--color-gold-light)]">Us</span></h1>
+            <h1 className="text-4xl sm:text-5xl lg:text-[4rem] xl:text-7xl lg:leading-tight font-bold tracking-tight">Contact <span className="text-[var(--color-gold-light)]">Us</span></h1>
             <p className="mt-4 max-w-2xl text-lg text-stone-300">Ready to accelerate your business? Let&apos;s start a conversation.</p>
           </div>
         </section>

@@ -14,7 +14,7 @@ export function Coverage() {
           transition={{ duration: 0.6 }}
           className="text-center"
         >
-          <h2 className="text-3xl sm:text-4xl font-bold">
+          <h2 className="text-3xl sm:text-4xl lg:text-5xl xl:text-[3.5rem] lg:leading-tight font-bold">
             National &amp; International Coverage
           </h2>
           <p className="mt-4 text-lg text-stone-300 max-w-2xl mx-auto">
