@@ -13,6 +13,7 @@ export function Footer() {
               6 S. Broad Street, Lititz, PA 17543
             </p>
             <a className="text-sm text-stone-300 hover:text-[var(--color-gold-light)]" href="tel:7179255611">717-925-5611</a>
+            <Link href="/contact" className="text-sm font-semibold text-[var(--color-gold-light)] hover:text-white">Contact Us</Link>
           </div>
 
           <nav className="flex flex-wrap justify-center gap-x-6 gap-y-2">

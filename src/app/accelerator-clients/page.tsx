@@ -110,7 +110,7 @@ export default function AcceleratorClientsPage() {
                 <p className="mt-2 text-[var(--color-body-text)]">Connect with BitCorp to discuss opportunities and learn how we can help.</p>
               </div>
               <Button asChild size="lg" className="w-full sm:w-auto bg-[var(--color-gold)] hover:bg-[var(--color-gold-light)] text-[var(--color-charcoal)] font-semibold px-6 py-6">
-                <a href="#contact">Contact BitCorp <ArrowRight className="size-4" aria-hidden="true" /></a>
+                <a href="/contact">Contact BitCorp <ArrowRight className="size-4" aria-hidden="true" /></a>
               </Button>
             </div>
           </div>
