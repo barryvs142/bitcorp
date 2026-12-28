@@ -37,14 +37,6 @@ Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/bui
 
 ## Private loft portal
 
-`/loft` redirects visitors to the password-protected BitCorp Loft at Oak Street reservation portal. The main navigation and footer share this route.
+`/loft` redirects guests to the same password-protected BitCorp Loft at Oak Street login. The main navigation and footer share this link, and no reservation details are displayed before signing in.
 
-### GoDaddy Professional Email reservation relay
-
-The Node.js route `/api/loft-request-email` is disabled until these production Vercel environment variables are configured:
-
-- `LOFT_MAIL_RELAY_SECRET`: a strong random secret shared only with the hosted loft portal.
-- `LOFT_SMTP_USER`: the GoDaddy Professional Email sender mailbox.
-- `LOFT_SMTP_PASSWORD`: that mailbox's SMTP credential, stored only as a secret.
-
-The relay uses authenticated TLS on port 465 at the GoDaddy Professional Email SMTP endpoint. It validates the authenticated server-side request and sends only to the fixed approval mailbox, barryvs@bitcorpinc.com. Never commit these values. Microsoft 365 from GoDaddy instead uses the loft portal's Microsoft Graph integration, so this relay is not needed for that product.
+Approval requests are handled by the separate hosted loft reservation portal. Microsoft 365 from GoDaddy is the intended delivery service, using the portal's mailbox-scoped Microsoft Graph mail integration. No email credentials are stored in this public repository.
