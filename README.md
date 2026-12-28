@@ -34,3 +34,17 @@ You can check out [the Next.js GitHub repository](https://github.com/vercel/next
 The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
 
 Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+
+## Private loft portal
+
+`/loft` redirects visitors to the password-protected BitCorp Loft at Oak Street reservation portal. The main navigation and footer share this route.
+
+### GoDaddy Professional Email reservation relay
+
+The Node.js route `/api/loft-request-email` is disabled until these production Vercel environment variables are configured:
+
+- `LOFT_MAIL_RELAY_SECRET`: a strong random secret shared only with the hosted loft portal.
+- `LOFT_SMTP_USER`: the GoDaddy Professional Email sender mailbox.
+- `LOFT_SMTP_PASSWORD`: that mailbox's SMTP credential, stored only as a secret.
+
+The relay uses authenticated TLS on port 465 at the GoDaddy Professional Email SMTP endpoint. It validates the authenticated server-side request and sends only to the fixed approval mailbox, barryvs@bitcorpinc.com. Never commit these values. Microsoft 365 from GoDaddy instead uses the loft portal's Microsoft Graph integration, so this relay is not needed for that product.

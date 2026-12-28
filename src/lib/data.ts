@@ -130,5 +130,6 @@ export const navLinks = [
   { label: "News", href: "/news" },
   { label: "Coverage", href: "/#coverage" },
   { label: "Team", href: "/#team" },
+  { label: "Oak Street Loft", href: "/loft" },
   { label: "Contact", href: "/contact" },
 ];
